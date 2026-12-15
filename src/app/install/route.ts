@@ -44,7 +44,7 @@ function update() {
 window.addEventListener('appinstalled', function() {
   installer = null;
   document.getElementById('install').disabled = true;
-  document.getElementById('status').textContent = 'Aplicacion instalada correctamente.';
+  document.getElementById('status').textContent = '¡Instalacion aceptada! Busca Workout en tu celular.';
 });
 
 async function installApp() {
@@ -57,7 +57,7 @@ async function installApp() {
     const result = await event.userChoice;
     document.getElementById('status').textContent =
       result.outcome === 'accepted'
-      ? 'Solicitud de instalacion aceptada.'
+      ? '¡Instalacion aceptada! Busca Workout en tu celular.'
       : 'Instalacion cancelada. Recarga para volver a intentar.';
   } catch {
     document.getElementById('status').textContent =
@@ -73,7 +73,7 @@ async function installApp() {
 <p>Registra. Controla. Progresa.</p>
 <p>Tu entrenamiento y tu progreso en una sola aplicacion.</p>
 <button id="install" onclick="installApp()" disabled>INSTALAR APLICACION</button>
-<p id="status">Esperando que Android habilite el instalador.</p>
+<p id="status" role="status" style="color:#a3e635;font-size:20px;font-weight:bold">Esperando que Android habilite el instalador.</p>
 <a href="/">Abrir Workout Tracker</a>
 </main>
 <script>update();</script>
@@ -85,3 +85,4 @@ async function installApp() {
     }
   });
 }
+
